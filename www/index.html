@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Mocap 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Mocap 3D</h1>
+      <span id="status">Siap</span>
+    </header>
+    <main class="viewport">
+      <video id="input-video" playsinline></video>
+      <div id="three-container"></div>
+    </main>
+    <footer class="controls">
+      <button id="toggle-btn" type="button">Mulai Kamera</button>
+      <button id="switch-cam-btn" type="button">Putar Kamera</button>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
