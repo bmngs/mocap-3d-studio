@@ -3,52 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Mocap 3D Rig & Anim</title>
+  <title>Mixamo-Style Mocap Studio</title>
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 </head>
 <body>
-  <div class="app">
+  <div class="studio">
+    <!-- Top Bar ala Mixamo -->
     <header class="topbar">
-      <div>
-        <h1>Mocap 3D Studio</h1>
-        <small id="status">Siap</small>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>MIXAMO STUDIO 3D</h1>
+          <small id="status">Unggah video untuk memulai mocap</small>
+        </div>
       </div>
-      <div class="badges">
-        <span id="rec-badge" class="badge hidden">REC</span>
-        <span id="mode-badge" class="badge">LIVE</span>
+
+      <div class="top-actions">
+        <label class="tool-chip primary">
+          + Upload Video
+          <input id="video-file-input" type="file" accept="video/*" hidden />
+        </label>
+        <label class="tool-chip">
+          + Upload Rig (.GLB)
+          <input id="glb-file-input" type="file" accept=".glb,.gltf" hidden />
+        </label>
+        <button id="reset-cam-btn" type="button" class="tool-chip">Reset View</button>
       </div>
     </header>
 
+    <!-- Main 3D Viewport -->
     <main class="viewport">
-      <video id="input-video" playsinline controls></video>
       <div id="three-container"></div>
 
-      <div class="floating-tools">
-        <button id="reset-cam-btn" type="button" class="mini-btn">Reset 3D</button>
-        <label class="mini-btn upload-label">
-          Video
-          <input id="video-file-input" type="file" accept="video/*" hidden />
-        </label>
-        <label class="mini-btn upload-label">
-          Rig .GLB
-          <input id="glb-file-input" type="file" accept=".glb,.gltf" hidden />
-        </label>
+      <!-- Pratinjau Video Sumber -->
+      <div class="video-card">
+        <div class="video-card-header">
+          <span>SOURCE VIDEO</span>
+          <span id="face-metric">Face: --</span>
+        </div>
+        <video id="input-video" playsinline controls></video>
       </div>
+
+      <!-- Inspector Pose & Face ala Panel Samping Mixamo -->
+      <aside class="inspector">
+        <div class="inspector-title">CHARACTER &amp; FACE RIG</div>
+        <div class="inspector-row">
+          <span>Body Tracking</span>
+          <strong id="body-state">Idle</strong>
+        </div>
+        <div class="inspector-row">
+          <span>Face Mocap</span>
+          <strong id="face-state">Waiting Video</strong>
+        </div>
+        <div class="inspector-row">
+          <span>Mouth Open</span>
+          <strong id="mouth-val">0%</strong>
+        </div>
+        <div class="inspector-row">
+          <span>Recorded Frames</span>
+          <strong id="frame-count">0</strong>
+        </div>
+      </aside>
     </main>
 
-    <section class="anim-bar">
-      <button id="record-btn" type="button" class="btn-rec">Rekam</button>
-      <button id="play-anim-btn" type="button" class="btn-sec" disabled>Putar Anim</button>
-      <button id="export-btn" type="button" class="btn-sec" disabled>Ekspor JSON</button>
+    <!-- Timeline & Animation Bar ala Mixamo -->
+    <section class="timeline-bar">
+      <div class="timeline-controls">
+        <button id="record-btn" type="button" class="btn-rec">● Rekam Mocap</button>
+        <button id="play-anim-btn" type="button" class="btn-dark" disabled>▶ Putar Hasil</button>
+        <button id="export-btn" type="button" class="btn-accent" disabled>⬇ Ekspor JSON</button>
+      </div>
+      <div class="timeline-track">
+        <div id="timeline-progress" class="timeline-fill"></div>
+        <span id="timeline-label">00.0s / 0 Frames</span>
+      </div>
     </section>
-
-    <footer class="controls">
-      <button id="toggle-cam-btn" type="button" class="btn-pri">Mulai Kamera</button>
-      <button id="switch-cam-btn" type="button" class="btn-sec">Putar Kamera</button>
-    </footer>
   </div>
 
   <script src="app.js"></script>
